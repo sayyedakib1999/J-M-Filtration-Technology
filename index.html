@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JM Filtech India — Truth. Transparency. Trust.</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cream: #f5f2ec;
+    --dark: #1a1a18;
+    --blue-deep: #0d2b3e;
+    --blue-mid: #1e5f74;
+    --gold: #b8966e;
+    --text-muted: #7a7a72;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: var(--sans);
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 24px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background 0.4s, padding 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(245,242,236,0.95);
+    backdrop-filter: blur(10px);
+    padding: 16px 60px;
+    border-bottom: 1px solid rgba(26,26,24,0.08);
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: white;
+    text-decoration: none;
+    transition: color 0.4s;
+  }
+  nav.scrolled .nav-logo { color: var(--dark); }
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  nav.scrolled .nav-links a { color: var(--text-muted); }
+  .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+  .nav-cta {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 10px 22px;
+    border: 1px solid rgba(255,255,255,0.5);
+    color: white;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  nav.scrolled .nav-cta {
+    border-color: var(--dark);
+    color: var(--dark);
+  }
+  .nav-cta:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: white;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    display: flex;
+    align-items: flex-end;
+    padding: 0 60px 80px;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, #0a2235 0%, #0d3a52 35%, #1a5e7a 65%, #2b8aa3 100%);
+  }
+  .hero-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(43,138,163,0.25) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 80% at 20% 80%, rgba(13,43,62,0.8) 0%, transparent 60%);
+  }
+  /* animated water ripples */
+  .ripple {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.06);
+    animation: ripple-expand 8s ease-out infinite;
+  }
+  .ripple:nth-child(1) { width: 300px; height: 300px; top: 20%; right: 15%; animation-delay: 0s; }
+  .ripple:nth-child(2) { width: 500px; height: 500px; top: 10%; right: 5%; animation-delay: 2s; }
+  .ripple:nth-child(3) { width: 700px; height: 700px; top: 0%; right: -5%; animation-delay: 4s; }
+  @keyframes ripple-expand {
+    0% { transform: scale(0.8); opacity: 0.5; }
+    100% { transform: scale(1.2); opacity: 0; }
+  }
+
+  /* water lines */
+  .water-lines {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 200px;
+    overflow: hidden;
+  }
+  .water-lines svg { position: absolute; bottom: 0; width: 200%; animation: wave 6s linear infinite; }
+  .water-lines svg:nth-child(2) { animation-delay: -3s; opacity: 0.5; }
+  @keyframes wave {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 680px; }
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.8s ease forwards 0.3s;
+  }
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: white;
+    letter-spacing: -0.01em;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 0.9s ease forwards 0.5s;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: rgba(255,255,255,0.65);
+  }
+  .hero-subtitle {
+    margin-top: 24px;
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+    max-width: 440px;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards 0.7s;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    margin-top: 40px;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards 0.9s;
+  }
+  .btn-primary {
+    padding: 14px 32px;
+    background: var(--gold);
+    color: white;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: opacity 0.3s;
+  }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-ghost {
+    padding: 14px 32px;
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .btn-ghost:hover { border-color: white; }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 36px;
+    right: 60px;
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    writing-mode: vertical-rl;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .scroll-hint::before {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 50px;
+    background: rgba(255,255,255,0.2);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+  @keyframes scrollLine {
+    0%, 100% { transform: scaleY(1); opacity: 0.4; }
+    50% { transform: scaleY(0.5); opacity: 0.9; }
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── STATS ── */
+  #stats {
+    background: white;
+    padding: 80px 60px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+  .stat-item {
+    padding: 40px;
+    text-align: center;
+    border-right: 1px solid rgba(26,26,24,0.07);
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.7s ease;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-item.visible { opacity: 1; transform: translateY(0); }
+  .stat-icon {
+    width: 40px;
+    height: 40px;
+    margin: 0 auto 20px;
+    opacity: 0.4;
+  }
+  .stat-number {
+    font-family: var(--serif);
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--blue-mid);
+    line-height: 1;
+    counter-reset: n;
+  }
+  .stat-label {
+    margin-top: 10px;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 100px 60px; }
+  .section-tag {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--dark);
+    max-width: 560px;
+  }
+  .section-title em { font-style: italic; color: var(--text-muted); }
+  .section-body {
+    font-size: 0.9rem;
+    line-height: 1.85;
+    color: var(--text-muted);
+    max-width: 520px;
+    margin-top: 24px;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .about-visual {
+    position: relative;
+    height: 480px;
+  }
+  .about-card {
+    position: absolute;
+    background: var(--blue-deep);
+    color: white;
+    padding: 36px;
+    width: 75%;
+  }
+  .about-card:nth-child(1) {
+    top: 0; left: 0;
+    height: 55%;
+  }
+  .about-card:nth-child(2) {
+    bottom: 0; right: 0;
+    height: 50%;
+    background: var(--blue-mid);
+  }
+  .about-card-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .about-card-value {
+    font-family: var(--serif);
+    font-size: 2.4rem;
+    font-weight: 300;
+  }
+  .about-card-desc {
+    margin-top: 10px;
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.6;
+  }
+
+  /* values */
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 2px;
+    margin-top: 60px;
+  }
+  .value-card {
+    background: white;
+    padding: 36px 30px;
+    border-top: 3px solid var(--gold);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s ease;
+  }
+  .value-card.visible { opacity: 1; transform: translateY(0); }
+  .value-card:nth-child(2) { transition-delay: 0.15s; }
+  .value-card:nth-child(3) { transition-delay: 0.3s; }
+  .value-name {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .value-desc {
+    margin-top: 12px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  /* ── SERVICES ── */
+  #services { background: var(--dark); color: white; }
+  #services .section-title { color: white; max-width: 700px; }
+  #services .section-title em { color: rgba(255,255,255,0.35); }
+  #services .section-body { color: rgba(255,255,255,0.45); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 2px;
+    margin-top: 60px;
+  }
+  .service-card {
+    background: rgba(255,255,255,0.04);
+    padding: 40px 32px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    cursor: default;
+    transition: background 0.3s;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: background 0.3s, opacity 0.6s, transform 0.6s;
+  }
+  .service-card:hover { background: rgba(255,255,255,0.08); }
+  .service-card.visible { opacity: 1; transform: translateY(0); }
+  .service-num {
+    font-family: var(--serif);
+    font-size: 0.85rem;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+  .service-name {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: white;
+    line-height: 1.2;
+  }
+  .service-items {
+    margin-top: 20px;
+    list-style: none;
+  }
+  .service-items li {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.4);
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .service-items li:last-child { border-bottom: none; }
+
+  /* ── WHY CHOOSE ── */
+  #why { background: white; }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 2px;
+    margin-top: 60px;
+  }
+  .why-item {
+    padding: 36px;
+    background: var(--cream);
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+  .why-item:nth-child(even) { transform: translateX(20px); }
+  .why-item.visible { opacity: 1; transform: translateX(0); }
+  .why-item h4 {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .why-item p {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+  .why-num {
+    font-family: var(--serif);
+    font-size: 2rem;
+    color: rgba(30,95,116,0.12);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  /* ── MILESTONES ── */
+  #milestones { background: var(--blue-deep); color: white; }
+  #milestones .section-title { color: white; }
+  #milestones .section-title em { color: rgba(255,255,255,0.3); }
+  .timeline {
+    margin-top: 60px;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 2px;
+  }
+  .milestone {
+    padding: 36px 28px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+  .milestone.visible { opacity: 1; transform: translateY(0); }
+  .milestone-title {
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+  .milestone-body {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.7;
+  }
+  .milestone-body strong { color: white; font-weight: 400; }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .contact-info { padding-top: 20px; }
+  .contact-detail {
+    margin-top: 32px;
+  }
+  .contact-detail-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .contact-detail-value {
+    font-size: 0.88rem;
+    color: var(--dark);
+    line-height: 1.7;
+  }
+  .contact-form { padding: 48px; background: white; }
+  .form-group { margin-bottom: 24px; }
+  .form-group label {
+    display: block;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    padding: 12px 0;
+    background: none;
+    border: none;
+    border-bottom: 1px solid rgba(26,26,24,0.15);
+    font-family: var(--sans);
+    font-size: 0.88rem;
+    color: var(--dark);
+    outline: none;
+    transition: border-color 0.3s;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { border-color: var(--blue-mid); }
+  .form-group textarea { resize: none; height: 90px; }
+  .form-submit {
+    width: 100%;
+    padding: 16px;
+    background: var(--dark);
+    color: white;
+    border: none;
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  .form-submit:hover { background: var(--blue-deep); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    color: rgba(255,255,255,0.4);
+    padding: 40px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+  }
+  .footer-logo {
+    font-family: var(--serif);
+    font-size: 1rem;
+    color: white;
+    letter-spacing: 0.06em;
+  }
+  .footer-copy { letter-spacing: 0.05em; }
+
+  /* ── ABOUT PAGE HERO ── */
+  .page-hero {
+    padding: 160px 60px 80px;
+    background: var(--blue-deep);
+    position: relative;
+    overflow: hidden;
+  }
+  .page-hero::before {
+    content: 'ABOUT';
+    position: absolute;
+    right: -20px; top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--serif);
+    font-size: 18vw;
+    font-weight: 600;
+    color: rgba(255,255,255,0.03);
+    letter-spacing: -0.04em;
+    pointer-events: none;
+  }
+  .page-hero-tag {
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .page-hero-title {
+    font-family: var(--serif);
+    font-size: clamp(2.2rem, 5vw, 4.5rem);
+    font-weight: 300;
+    line-height: 1.08;
+    color: white;
+    max-width: 700px;
+  }
+  .page-hero-title em { font-style: italic; color: rgba(255,255,255,0.45); }
+  .page-hero-sub {
+    margin-top: 24px;
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.5);
+    max-width: 480px;
+    line-height: 1.8;
+  }
+
+  /* ── STORY ── */
+  #story {
+    padding: 100px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: start;
+    background: white;
+  }
+  .story-text p {
+    font-size: 0.92rem;
+    line-height: 1.9;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+  .story-text p strong { color: var(--dark); font-weight: 500; }
+  .story-text p:first-of-type {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 300;
+    color: var(--dark);
+    line-height: 1.6;
+  }
+  .story-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 48px;
+  }
+  .story-stat { padding: 28px; background: var(--cream); }
+  .story-stat-num {
+    font-family: var(--serif);
+    font-size: 2.4rem;
+    font-weight: 300;
+    color: var(--blue-mid);
+    line-height: 1;
+  }
+  .story-stat-label {
+    margin-top: 6px;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .story-right { position: sticky; top: 100px; }
+  .founder-card { background: var(--blue-deep); padding: 48px 40px; color: white; }
+  .founder-tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .founder-quote {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 300;
+    line-height: 1.5;
+    font-style: italic;
+    color: rgba(255,255,255,0.85);
+  }
+  .founder-meta {
+    margin-top: 30px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.7;
+  }
+  .founder-meta strong { color: rgba(255,255,255,0.8); font-weight: 400; }
+  .est-badge {
+    margin-top: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    background: var(--cream);
+  }
+  .est-badge-num { font-family: var(--serif); font-size: 2rem; font-weight: 600; color: var(--blue-deep); }
+  .est-badge-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* ── VISION MISSION ── */
+  #vm { display: grid; grid-template-columns: 1fr 1fr; }
+  .vm-card { padding: 80px 60px; }
+  .vm-card:first-child { background: var(--blue-mid); color: white; }
+  .vm-card:last-child { background: var(--blue-deep); color: white; }
+  .vm-tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .vm-title { font-family: var(--serif); font-size: 2rem; font-weight: 300; color: white; margin-bottom: 24px; }
+  .vm-body { font-size: 0.88rem; line-height: 1.85; color: rgba(255,255,255,0.6); }
+  .vm-body strong { color: rgba(255,255,255,0.9); font-weight: 400; }
+
+  /* ── FULL VALUES ── */
+  #values-full { padding: 100px 60px; background: var(--cream); }
+  .values-full-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+  }
+  .value-full-card {
+    background: white;
+    padding: 48px 36px;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .value-full-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .value-full-card:hover::before { transform: scaleX(1); }
+  .value-full-card.visible { opacity: 1; transform: translateY(0); }
+  .value-full-card:nth-child(2) { transition-delay: 0.12s; }
+  .value-full-card:nth-child(3) { transition-delay: 0.24s; }
+  .value-letter {
+    font-family: var(--serif);
+    font-size: 5rem;
+    font-weight: 600;
+    color: rgba(30,95,116,0.07);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .value-full-name { font-family: var(--serif); font-size: 1.6rem; font-weight: 600; color: var(--dark); margin-bottom: 14px; }
+  .value-full-desc { font-size: 0.84rem; color: var(--text-muted); line-height: 1.8; }
+
+  /* ── WHY FULL ── */
+  #why-full { padding: 100px 60px; background: white; }
+  .why-full-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+  }
+  .why-full-card {
+    padding: 40px 32px;
+    background: var(--cream);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease, background 0.3s;
+  }
+  .why-full-card:hover { background: #e8f4f8; }
+  .why-full-card.visible { opacity: 1; transform: translateY(0); }
+  .why-full-card:nth-child(2) { transition-delay: 0.08s; }
+  .why-full-card:nth-child(3) { transition-delay: 0.16s; }
+  .why-full-card:nth-child(4) { transition-delay: 0.24s; }
+  .why-full-card:nth-child(5) { transition-delay: 0.32s; }
+  .why-full-card:nth-child(6) { transition-delay: 0.4s; }
+  .why-full-num { font-family: var(--serif); font-size: 0.85rem; color: var(--gold); margin-bottom: 16px; letter-spacing: 0.05em; }
+  .why-full-title { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; color: var(--dark); margin-bottom: 12px; line-height: 1.3; }
+  .why-full-body { font-size: 0.82rem; color: var(--text-muted); line-height: 1.75; }
+
+  /* ── MILESTONES FULL ── */
+  #milestones-full { padding: 100px 60px; background: var(--dark); }
+  #milestones-full .section-title { color: white; max-width: 600px; }
+  #milestones-full .section-title em { color: rgba(255,255,255,0.3); }
+  #milestones-full .section-tag { color: var(--gold); }
+  .milestones-full-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.06);
+    margin-top: 60px;
+  }
+  .milestone-full {
+    padding: 40px 32px;
+    background: var(--dark);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .milestone-full.visible { opacity: 1; transform: translateY(0); }
+  .milestone-full:nth-child(2) { transition-delay: 0.1s; }
+  .milestone-full:nth-child(3) { transition-delay: 0.2s; }
+  .milestone-full:nth-child(4) { transition-delay: 0.3s; }
+  .milestone-full:nth-child(5) { transition-delay: 0.4s; }
+  .milestone-full:nth-child(6) { transition-delay: 0.5s; }
+  .milestone-full-icon { width: 36px; height: 36px; margin-bottom: 20px; color: var(--gold); opacity: 0.7; }
+  .milestone-full-heading { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+  .milestone-full-text { font-size: 0.84rem; color: rgba(255,255,255,0.5); line-height: 1.75; }
+  .milestone-full-text strong { color: white; font-weight: 400; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    nav { padding: 20px 24px; }
+    nav.scrolled { padding: 14px 24px; }
+    .nav-links { display: none; }
+    #hero { padding: 0 24px 60px; }
+    .scroll-hint { display: none; }
+    #stats { grid-template-columns: 1fr; padding: 50px 24px; }
+    .stat-item { border-right: none; border-bottom: 1px solid rgba(26,26,24,0.07); }
+    section { padding: 70px 24px; }
+    #about { grid-template-columns: 1fr; gap: 40px; }
+    .about-visual { height: 280px; }
+    .values-grid, .services-grid, .timeline { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
+    #contact { grid-template-columns: 1fr; gap: 40px; }
+    footer { flex-direction: column; gap: 16px; text-align: center; padding: 30px 24px; }
+    .page-hero { padding: 120px 24px 60px; }
+    #story { grid-template-columns: 1fr; gap: 48px; padding: 70px 24px; }
+    .story-right { position: static; }
+    .story-stats { grid-template-columns: 1fr 1fr; }
+    #vm { grid-template-columns: 1fr; }
+    .vm-card { padding: 60px 24px; }
+    #values-full, #why-full, #milestones-full { padding: 70px 24px; }
+    .values-full-row, .why-full-grid { grid-template-columns: 1fr; }
+    .milestones-full-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">JM FILTECH</a>
+  <ul class="nav-links">
+    <li><a href="#about-page">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get in Touch</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="ripple"></div>
+    <div class="ripple"></div>
+    <div class="ripple"></div>
+  </div>
+  <div class="water-lines">
+    <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,40 C180,10 360,70 540,40 C720,10 900,70 1080,40 C1260,10 1440,50 1440,40 L1440,80 L0,80 Z" fill="rgba(255,255,255,0.04)"/>
+    </svg>
+    <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,50 C200,20 400,80 600,50 C800,20 1000,80 1200,50 C1300,35 1380,55 1440,50 L1440,80 L0,80 Z" fill="rgba(255,255,255,0.06)"/>
+    </svg>
+  </div>
+  <div class="hero-content">
+    <span class="hero-tag">Est. 2010 · Ahmednagar, Maharashtra</span>
+    <h1 class="hero-title">Pure Water.<br><em>Proven Systems.</em><br>Global Reach.</h1>
+    <p class="hero-subtitle">Membrane-based separation and filtration solutions built on Truth, Transparency, and Trust — serving clients across five continents.</p>
+    <div class="hero-actions">
+      <a href="#services" class="btn-primary">Explore Services</a>
+      <a href="#contact" class="btn-ghost">Talk to Us</a>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- STATS -->
+<div id="stats">
+  <div class="stat-item">
+    <div class="stat-icon">
+      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="20" cy="20" r="16"/>
+        <path d="M20 10 v10 l6 4"/>
+      </svg>
+    </div>
+    <div class="stat-number" data-target="300">0</div>
+    <div class="stat-label">+ Global Installations</div>
+  </div>
+  <div class="stat-item" style="transition-delay:0.15s">
+    <div class="stat-icon">
+      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M20 4 L20 36 M8 16 Q14 8 20 4 Q26 8 32 16"/>
+        <ellipse cx="20" cy="28" rx="12" ry="6"/>
+      </svg>
+    </div>
+    <div class="stat-number" data-target="50000">0</div>
+    <div class="stat-label">LPH Max Capacity</div>
+  </div>
+  <div class="stat-item" style="transition-delay:0.3s">
+    <div class="stat-icon">
+      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M8 30 L8 18 M16 30 L16 10 M24 30 L24 22 M32 30 L32 14"/>
+        <line x1="6" y1="32" x2="34" y2="32"/>
+      </svg>
+    </div>
+    <div class="stat-number" data-target="70">0</div>
+    <div class="stat-label">+ Team Members</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-visual reveal">
+    <div class="about-card">
+      <div class="about-card-label">Our Foundation</div>
+      <div class="about-card-value">32 Yrs</div>
+      <div class="about-card-desc">Named in honour of our founder's father — a decorated Indian Army veteran — whose service and integrity guide everything we do.</div>
+    </div>
+    <div class="about-card">
+      <div class="about-card-label">Manufacturing</div>
+      <div class="about-card-value">50,000 ft²</div>
+      <div class="about-card-desc">State-of-the-art facility in Ahmednagar, strategically connected to Mumbai, Pune & Nashik.</div>
+    </div>
+  </div>
+  <div>
+    <p class="section-tag">About Us</p>
+    <h2 class="section-title">Inspired by Legacy. <em>Driven by Innovation.</em></h2>
+    <p class="section-body">Since 2010, we've grown from a 500 sq. ft. unit to a world-class manufacturing plant, earning the confidence of 300+ clients across five continents. Our ISO 9001:2015 certified systems deliver reliable, cost-effective filtration for water, wastewater, dairy, food & beverage, pharmaceutical, and healthcare industries.</p>
+    <p class="section-body" style="margin-top:16px">From a team of 5, we're now 70+ strong — all driven by a single purpose: to build systems that perform, partnerships that last, and solutions that matter.</p>
+
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-name">Truth</div>
+        <p class="value-desc">Transparency and honesty at every level — from engineering to execution. Integrity is non-negotiable.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-name">Trust</div>
+        <p class="value-desc">Dependable solutions and lasting relationships — with clients, partners, and our team.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-name">Transparency</div>
+        <p class="value-desc">Open, honest communication with all stakeholders. It's how we work, and how we grow.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- ABOUT PAGE SECTIONS -->
+<!-- ═══════════════════════════════════════ -->
+
+<!-- ABOUT PAGE HERO -->
+<div id="about-page" class="page-hero">
+  <div class="page-hero-tag">Our Story</div>
+  <h2 class="page-hero-title">Inspired by Legacy.<br><em>Driven by Innovation.</em><br>Committed to Purity.</h2>
+  <p class="page-hero-sub">Named in honour of an Army veteran's values — building filtration systems the world can trust since 2010.</p>
+</div>
+
+<!-- STORY -->
+<section id="story">
+  <div class="story-text">
+    <p>J M Filtration Technology is named in honour of our founder's father — a decorated Indian Army veteran who served the nation with distinction for <strong>32 years</strong>. His life reflected courage, integrity, and discipline.</p>
+    <p>More than his military service, it was his deep-rooted belief in <strong>Truth, Trust & Transparency</strong> that continues to guide every decision we make — from engineering to execution, from client conversations to after-sales support.</p>
+    <p>Established in <strong>2010</strong>, we began as a modest 500 sq. ft. unit in Ahmednagar, Maharashtra. Today, we operate a <strong>state-of-the-art 50,000 sq. ft. manufacturing facility</strong> — strategically connected to Mumbai, Pune, Nashik, and major industrial hubs across India.</p>
+    <p>Our strong logistics and support network ensures <strong>timely delivery and responsive service</strong> across India and abroad. We don't just build systems — we build long-term value, performance, and partnerships.</p>
+    <div class="story-stats">
+      <div class="story-stat">
+        <div class="story-stat-num">2010</div>
+        <div class="story-stat-label">Year Founded</div>
+      </div>
+      <div class="story-stat">
+        <div class="story-stat-num">300+</div>
+        <div class="story-stat-label">Global Installations</div>
+      </div>
+      <div class="story-stat">
+        <div class="story-stat-num">70+</div>
+        <div class="story-stat-label">Team Members</div>
+      </div>
+      <div class="story-stat">
+        <div class="story-stat-num">5</div>
+        <div class="story-stat-label">Continents Served</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-right">
+    <div class="founder-card">
+      <div class="founder-tag">The Name Behind the Brand</div>
+      <div class="founder-quote">"His deep-rooted belief in Truth, Trust & Transparency continues to guide our journey."</div>
+      <div class="founder-meta">Named in honour of our founder's father — <strong>"J M"</strong> — a decorated <strong>Indian Army veteran</strong> who served the nation for <strong>32 years</strong>. His values of courage, integrity, and discipline form the foundation of everything we do.</div>
+    </div>
+    <div class="est-badge">
+      <div class="est-badge-num">ISO</div>
+      <div class="est-badge-label">9001:2015 Certified<br>by TUV Austria</div>
+    </div>
+  </div>
+</section>
+
+<!-- VISION & MISSION -->
+<div id="vm">
+  <div class="vm-card">
+    <div class="vm-tag">Our Vision</div>
+    <div class="vm-title">The Industry Benchmark</div>
+    <p class="vm-body">To be the industry benchmark in membrane-based separation and filtration solutions by consistently delivering <strong>engineering excellence</strong>, superior product quality, and exceptional customer service — with integrity at our core.</p>
+  </div>
+  <div class="vm-card">
+    <div class="vm-tag">Our Mission</div>
+    <div class="vm-title">Solutions That Matter</div>
+    <p class="vm-body">To provide <strong>cost-effective, innovative, and reliable</strong> separation solutions across diverse industries — ensuring each system meets or exceeds the highest <strong>global quality standards</strong>. Every client. Every time.</p>
+  </div>
+</div>
+
+<!-- FULL VALUES -->
+<section id="values-full">
+  <p class="section-tag">Our Values</p>
+  <h2 class="section-title">Three Words.<br><em>Everything We Do.</em></h2>
+  <div class="values-full-row">
+    <div class="value-full-card">
+      <div class="value-letter">T</div>
+      <div class="value-full-name">Truth</div>
+      <p class="value-full-desc">We practice transparency and honesty at every level — from engineering to execution. Integrity is non-negotiable. Every specification, every deliverable, every conversation is held to the same uncompromising standard.</p>
+    </div>
+    <div class="value-full-card">
+      <div class="value-letter">T</div>
+      <div class="value-full-name">Trust</div>
+      <p class="value-full-desc">We build trust through dependable solutions and lasting relationships — with clients, partners, and our team. 300+ installations across five continents aren't just numbers; they're relationships built over time.</p>
+    </div>
+    <div class="value-full-card">
+      <div class="value-letter">T</div>
+      <div class="value-full-name">Transparency</div>
+      <p class="value-full-desc">We believe in open, honest communication with all stakeholders. From project scoping to post-installation support — no hidden costs, no surprises. It's how we work, and how we grow.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US FULL -->
+<section id="why-full">
+  <p class="section-tag">Why Choose Us</p>
+  <h2 class="section-title">Built on More Than <em>Engineering</em></h2>
+  <div class="why-full-grid">
+    <div class="why-full-card">
+      <div class="why-full-num">01</div>
+      <div class="why-full-title">Value-Driven Work Culture</div>
+      <p class="why-full-body">Truth, Trust, and Transparency shape how we operate — fostering ethical practices, collaborative relationships, and long-term partnerships. We don't just deliver solutions; we build trust.</p>
+    </div>
+    <div class="why-full-card">
+      <div class="why-full-num">02</div>
+      <div class="why-full-title">Proven Reliability</div>
+      <p class="why-full-body">With confidence of over 300 clients across five continents, our systems consistently demonstrate reliable performance. ISO 9001:2015 certified by TUV Austria — quality you can count on.</p>
+    </div>
+    <div class="why-full-card">
+      <div class="why-full-num">03</div>
+      <div class="why-full-title">Speed Without Compromise</div>
+      <p class="why-full-body">Streamlined processes and agile operations allow us to deliver high-quality systems with reduced lead times — ensuring on-time execution without compromising performance or safety.</p>
+    </div>
+    <div class="why-full-card">
+      <div class="why-full-num">04</div>
+      <div class="why-full-title">Multi-Industry Expertise</div>
+      <p class="why-full-body">From water and wastewater to dairy, food & beverage, pharmaceuticals, and healthcare — we bring industry-specific insights to every project, delivering tailored solutions for unique challenges.</p>
+    </div>
+    <div class="why-full-card">
+      <div class="why-full-num">05</div>
+      <div class="why-full-title">Cost-Effective Solutions</div>
+      <p class="why-full-body">Maximum value at minimum cost. High-performance systems with energy-efficient operations and long-term reliability help our clients achieve significant operational savings.</p>
+    </div>
+    <div class="why-full-card">
+      <div class="why-full-num">06</div>
+      <div class="why-full-title">Expert Team & Innovation</div>
+      <p class="why-full-body">Our in-house team of skilled designers, engineers, and service professionals undergoes regular training to remain at the forefront of membrane separation technology.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MILESTONES FULL -->
+<section id="milestones-full">
+  <p class="section-tag">Milestones & Growth</p>
+  <h2 class="section-title">From 500 ft² to <em>Five Continents</em></h2>
+  <div class="milestones-full-grid">
+    <div class="milestone-full">
+      <svg class="milestone-full-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.3">
+        <circle cx="18" cy="14" r="7"/><path d="M6 30c0-6.627 5.373-12 12-12s12 5.373 12 12"/>
+      </svg>
+      <div class="milestone-full-heading">Geographic Expansion</div>
+      <p class="milestone-full-text">What began in <strong>Ahmednagar, Maharashtra</strong> has transformed into a truly global presence — serving clients across <strong>South America, Africa, Australia, Europe, and Asia</strong>.</p>
+    </div>
+    <div class="milestone-full">
+      <svg class="milestone-full-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.3">
+        <rect x="4" y="16" width="28" height="16" rx="1"/><path d="M10 16V10a8 8 0 0116 0v6"/>
+      </svg>
+      <div class="milestone-full-heading">Infrastructure Growth</div>
+      <p class="milestone-full-text">From a modest <strong>500 sq. ft. facility</strong>, we now operate a <strong>50,000 sq. ft. state-of-the-art manufacturing plant</strong> equipped with advanced technology for rising global demands.</p>
+    </div>
+    <div class="milestone-full">
+      <svg class="milestone-full-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.3">
+        <path d="M4 30L4 20M12 30L12 12M20 30L20 22M28 30L28 8"/><line x1="2" y1="32" x2="30" y2="32"/>
+      </svg>
+      <div class="milestone-full-heading">Product Portfolio</div>
+      <p class="milestone-full-text">Expanded beyond water treatment to cutting-edge systems for <strong>dairy, food & beverage, pharmaceutical, and healthcare industries</strong>, serving a diverse and evolving customer base.</p>
+    </div>
+    <div class="milestone-full">
+      <svg class="milestone-full-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.3">
+        <circle cx="18" cy="18" r="14"/><path d="M18 10v8l5 5"/>
+      </svg>
+      <div class="milestone-full-heading">Client Base Expansion</div>
+      <p class="milestone-full-text">From serving a <strong>single client</strong>, we've grown to over <strong>300 installations across the globe</strong> — a testament to our commitment to performance-driven and dependable solutions.</p>
+    </div>
+    <div class="milestone-full">
+      <svg class="milestone-full-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.3">
+        <path d="M18 4C10 4 4 10 4 18C4 26 10 32 18 32C26 32 32 26 32 18"/>
+        <path d="M18 4C22 10 26 14 32 14M18 4C14 10 10 14 4 14"/>
+      </svg>
+      <div class="milestone-full-heading">Workforce Development</div>
+      <p class="milestone-full-text">Beginning with just <strong>5 dedicated professionals</strong>, we now boast a dynamic team of over <strong>70 employees and associates</strong>, all aligned with our mission and driving our shared success.</p>
+    </div>
+    <div class="milestone-full">
+      <svg class="milestone-full-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.3">
+        <path d="M4 28h28M8 28V18M14 28V12M20 28V20M26 28V8"/>
+      </svg>
+      <div class="milestone-full-heading">Scalable Capacity</div>
+      <p class="milestone-full-text">Production capabilities surged from <strong>500 LPH</strong> to more than <strong>50,000 liters per hour</strong> — enabling us to cater to both mid-size and large-scale industrial demands efficiently.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <p class="section-tag" style="color:var(--gold)">What We Do</p>
+  <h2 class="section-title">End-to-End <em>Filtration & Separation</em> Solutions</h2>
+  <p class="section-body">Three integrated pillars — built to serve industries that demand the highest standards of purity, efficiency, and reliability.</p>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-name">Filtration &<br>Purification</div>
+      <ul class="service-items">
+        <li>Water Treatment Plant (WTP)</li>
+        <li>Water Softener</li>
+        <li>UF System</li>
+        <li>RO System</li>
+        <li>Packaged Drinking Bottle System</li>
+        <li>Sewage Treatment Plant</li>
+        <li>Effluent Treatment Plant</li>
+        <li>Zero Liquid Discharge (ZLD)</li>
+        <li>Membrane Bioreactor Plant</li>
+        <li>Sterile &amp; Dialysis Water Treatment</li>
+      </ul>
+    </div>
+    <div class="service-card" style="transition-delay:0.15s">
+      <div class="service-num">02</div>
+      <div class="service-name">Process &<br>Separation</div>
+      <ul class="service-items">
+        <li>Dairy — MF / UF / NF / RO</li>
+        <li>Food — MF / UF / NF / RO</li>
+        <li>Beverages — MF / UF / NF / RO</li>
+        <li>Juice, Tea, Coffee Processing</li>
+        <li>Breweries &amp; Bottled Water</li>
+        <li>Pharmaceutical Filtration</li>
+      </ul>
+    </div>
+    <div class="service-card" style="transition-delay:0.3s">
+      <div class="service-num">03</div>
+      <div class="service-name">Components &<br>Hardware</div>
+      <ul class="service-items">
+        <li>Pressure Tube / Membrane Housing</li>
+        <li>Micron Housing</li>
+        <li>Bag Filter Housing</li>
+        <li>Pressure Vessels</li>
+        <li>SS 304 / SS 316 Housings</li>
+        <li>Custom Engineered Solutions</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section id="why">
+  <p class="section-tag">Why Choose Us</p>
+  <h2 class="section-title">Built on More Than <em>Engineering</em></h2>
+  <div class="why-grid">
+    <div class="why-item">
+      <div class="why-num">01</div>
+      <h4>Value-Driven Culture</h4>
+      <p>Truth, Trust, and Transparency shape how we operate — fostering ethical practices, collaborative relationships, and long-term partnerships at every step.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-num">02</div>
+      <h4>Proven Reliability</h4>
+      <p>300+ installations. ISO 9001:2015 certified by TUV Austria. Five continents. Our systems deliver consistent, dependable performance you can count on.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-num">03</div>
+      <h4>Speed Without Compromise</h4>
+      <p>Streamlined processes and agile operations allow us to deliver high-quality systems on time — without compromising performance or safety.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-num">04</div>
+      <h4>Multi-Industry Expertise</h4>
+      <p>Water treatment to dairy, food & beverage, pharmaceuticals, and healthcare — we bring deep industry-specific knowledge to every unique challenge.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-num">05</div>
+      <h4>Cost-Effective Solutions</h4>
+      <p>Maximum value, minimum cost. High-performance systems with energy-efficient operations and long-term reliability for significant operational savings.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-num">06</div>
+      <h4>Continuous Innovation</h4>
+      <p>Our in-house team of designers, engineers and service professionals undergo regular training to remain at the forefront of membrane technology.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MILESTONES -->
+<section id="milestones">
+  <p class="section-tag">Our Journey</p>
+  <h2 class="section-title">From 500 ft² to <em>Five Continents</em></h2>
+  <div class="timeline">
+    <div class="milestone">
+      <div class="milestone-title">Geographic Reach</div>
+      <p class="milestone-body">What began in <strong>Ahmednagar, Maharashtra</strong> has grown into a global presence — serving clients across <strong>South America, Africa, Australia, Europe, and Asia</strong>.</p>
+    </div>
+    <div class="milestone" style="transition-delay:0.12s">
+      <div class="milestone-title">Infrastructure</div>
+      <p class="milestone-body">From a modest <strong>500 sq. ft.</strong> facility, we now operate a <strong>50,000 sq. ft. state-of-the-art manufacturing plant</strong> equipped with the latest technology.</p>
+    </div>
+    <div class="milestone" style="transition-delay:0.24s">
+      <div class="milestone-title">Team Growth</div>
+      <p class="milestone-body">Starting with just <strong>5 professionals</strong>, we now have a dynamic team of over <strong>70 employees and associates</strong>, all aligned with our mission.</p>
+    </div>
+    <div class="milestone" style="transition-delay:0.36s">
+      <div class="milestone-title">Client Base</div>
+      <p class="milestone-body">From a <strong>single client</strong> to over <strong>300 global installations</strong> — a testament to our commitment to performance-driven, dependable solutions.</p>
+    </div>
+    <div class="milestone" style="transition-delay:0.48s">
+      <div class="milestone-title">Production Capacity</div>
+      <p class="milestone-body">Surged from <strong>500 LPH</strong> to more than <strong>50,000 LPH</strong>, enabling us to serve both mid-size and large-scale industrial demands with ease.</p>
+    </div>
+    <div class="milestone" style="transition-delay:0.6s">
+      <div class="milestone-title">Portfolio</div>
+      <p class="milestone-body">Expanded beyond water treatment to include cutting-edge systems for <strong>dairy, food & beverage, pharmaceutical, and healthcare</strong> industries.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-info">
+    <p class="section-tag">Get In Touch</p>
+    <h2 class="section-title">Let's Build Something <em>Together</em></h2>
+    <p class="section-body">Ready to create a custom filtration or separation solution? Our team is here to understand your needs and engineer the right answer.</p>
+    <div class="contact-detail">
+      <div class="contact-detail-label">Phone</div>
+      <div class="contact-detail-value">+91 9890 6491 99<br>+91 883 008 4643</div>
+    </div>
+    <div class="contact-detail">
+      <div class="contact-detail-label">Email</div>
+      <div class="contact-detail-value">contact@jmfiltechindia.com</div>
+    </div>
+    <div class="contact-detail">
+      <div class="contact-detail-label">Address</div>
+      <div class="contact-detail-value">Gat No. 95/2, Ahmednagar–Aurangabad Highway,<br>Dhanagarwadi, Ahmednagar – 414601<br>Maharashtra, India</div>
+    </div>
+  </div>
+  <div class="contact-form">
+    <div class="form-group">
+      <label>Your Name</label>
+      <input type="text" placeholder="Full name">
+    </div>
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" placeholder="you@company.com">
+    </div>
+    <div class="form-group">
+      <label>Industry</label>
+      <select>
+        <option value="">Select your industry</option>
+        <option>Water / Wastewater</option>
+        <option>Dairy</option>
+        <option>Food & Beverage</option>
+        <option>Pharmaceutical</option>
+        <option>Industrial / Manufacturing</option>
+        <option>Municipal</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Message</label>
+      <textarea placeholder="Describe your filtration requirements..."></textarea>
+    </div>
+    <button class="form-submit" onclick="handleSubmit(event)">Send Enquiry →</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">JM FILTECH INDIA</div>
+  <div class="footer-copy">© 2024 J M Filtration Technology. All Rights Reserved.</div>
+  <div style="font-size:0.72rem; letter-spacing:0.05em">Truth · Transparency · Trust</div>
+</footer>
+
+<script>
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Counter animation
+  function animateCounter(el, target, suffix = '') {
+    const duration = 2000;
+    const start = performance.now();
+    const update = (time) => {
+      const progress = Math.min((time - start) / duration, 1);
+      const ease = 1 - Math.pow(1 - progress, 3);
+      const value = Math.floor(ease * target);
+      el.textContent = value.toLocaleString() + suffix;
+      if (progress < 1) requestAnimationFrame(update);
+    };
+    requestAnimationFrame(update);
+  }
+
+  // Intersection observer
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.stat-item, .value-card, .service-card, .why-item, .milestone, .value-full-card, .why-full-card, .milestone-full').forEach(el => {
+    observer.observe(el);
+  });
+
+  // Stats counter trigger
+  const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        document.querySelectorAll('.stat-number').forEach(el => {
+          const target = parseInt(el.dataset.target);
+          animateCounter(el, target, '+');
+        });
+        statsObserver.disconnect();
+      }
+    });
+  }, { threshold: 0.3 });
+  statsObserver.observe(document.getElementById('stats'));
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target;
+    btn.textContent = '✓ Enquiry Sent!';
+    btn.style.background = '#1e5f74';
+    setTimeout(() => {
+      btn.textContent = 'Send Enquiry →';
+      btn.style.background = '';
+    }, 3000);
+  }
+</script>
+</body>
+</html>
